@@ -1,7 +1,13 @@
 # C语言函数库
+跳转到[C语言笔记](..\C语言笔记.md)
+
+
+
+
+
+
 
 [toc]
-
 
 
 
@@ -9,7 +15,9 @@
 
 ## 读取字符串
 
-如果只读到**换行符**,返回NULL,把读入的换行符都**转换**成结束符.                                                                                                                如果字符数量超出n的范围,**清空缓冲区**.                                                                                                    
+> 如果只读到**换行符**,返回NULL.
+> 把读入的换行符都**转换**成结束符.
+> 如果字符数量超出n的范围,**清空缓冲区**.                                                                                                                                                                                 
 
 ```c
 char * my_gets(char * s, int n)
@@ -27,7 +35,8 @@ char * my_gets(char * s, int n)
 			index++;
 		if (s[index] == '\n')
 			s[index] = '\0';
-		else
+//如果字符串结尾没有换行符,代表字符串溢出,缓冲区仍残留有字符.		
+        else
 			while (getchar() != '\n')
 				continue;
 	}
@@ -85,6 +94,14 @@ int if_prime(int n){
 	return 1;
 }
 ```
+
+## 不可名状的排序
+
+```c++
+#include<algorithm>
+	std::sort(nums,nums+n);//不包括nums+n,bao
+```
+
 
 
 ## 冒泡排序
@@ -202,7 +219,8 @@ int if_leap_year(int n){
 
 ## 反转数字的绝妙算法
 ```c
-int reverse(int x){int revertedNumber;
+int reverse(int x){
+    int revertedNumber;
 	while (x > 0) {
 		revertedNumber = revertedNumber * 10 + x % 10;
 			x /= 10;

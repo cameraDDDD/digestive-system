@@ -2,7 +2,7 @@
 
 ## 预处理:主要是包含头文件.展开宏定义
 
-`gcc -E hello.c -o hello.i`用记事本打开.i文件可以看到MinGW的地址
+`gcc -E hello.c -o hello.i` 用记事本打开.i文件可以看到MinGW的地址
 
 ## 生成汇编代码
 

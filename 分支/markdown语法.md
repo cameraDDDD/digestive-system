@@ -90,6 +90,7 @@ Markdown 脚注的格式如下:
 [1]: http://www.google.com/
 [runoob]: http://www.runoob.com/
 
+
 ## 图片
 
 Markdown 图片语法格式如下：
@@ -131,9 +132,11 @@ Markdown 还没有办法指定图片的高度与宽度，如果你需要的话�
 
 <img src="https://static.jyshare.com/images/runoob-logo.png" width="10%">
 
-## 高级技巧
 
-### HTML标签
+
+
+
+## HTML标签
 
 不在 Markdown 涵盖范围之内的标签，都可以直接在文档里面用 HTML 撰写。
 
@@ -141,9 +144,21 @@ Markdown 还没有办法指定图片的高度与宽度，如果你需要的话�
 
 <kbd>win</kbd>+<kbd>r</kbd>+<kbd>g</kbd>=关机  
 
+<h1 style="color: blueviolet;font-size: 60px;">欢迎来到王者荣耀</h1>
+
+### <a id="1">跳</a>转
+
+使用`<a>`标签实现
+
++ 首先需要在目标位置定义一个锚点。可以使用`<a>`标签的`id`属性来定义锚点。例如，在 HTML 文档中有一个部分是关于产品介绍的，你可以在这个部分的开头添加一个锚点：`<a id="1"></a>`。
+
++ 然后，在文档的其他地方使用`<a>`标签来创建指向这个锚点的链接。例如：`<a href="#1">跳转</a>`。当用户点击 “跳转” 时，页面会自动滚动到`id`为 “1” 的位置。没有 ***#*** 的话，则表示跳到本目录文件名为`1`的文件。
+
+<a href="#1">跳转</a>
 
 
-### 公式
+
+## 公式
 
 语法不会
 
@@ -158,7 +173,9 @@ $$
 \end{Bmatrix}
 $$
 
-### 流程图
+## [流程图](mermaid语法.md)
+
+
 
 在Typora的导出里,选择图片,流程图会分别单独以`png`格式导出
 
@@ -256,6 +273,8 @@ st(right)->op(right)->cond
 cond(yes)->io(bottom)->e
 cond(no)->sub1(right)->op
 ```
+
+
 **5、UML时序图源码样例：**
 
 ````
