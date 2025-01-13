@@ -117,7 +117,7 @@ git checkout <name>
 >
 > > --oneline 使输出（哈希）简短一点
 > >
-> > --graph 以图表显示，这样：![image-20250104202512288](C:\Users\kevin\Desktop\笔记\图片\image-20250104202512288.png)
+> > --graph 以图表显示，像这样：![image-20250104202512288](C:\Users\kevin\Desktop\笔记\图片\image-20250104202512288.png)
 > >
 > > -数字 可以显示最近n条日志
 > >
@@ -125,7 +125,7 @@ git checkout <name>
 > >
 > > --stat 简短显示改动
 > >
-> > 
+> > --pretty=fuller 显示更多的信息。包括AuthorDate和CommitDate
 
 ## git show
 
@@ -198,15 +198,27 @@ git checkout <name>
 
 
 
+## git cherry-pick
 
+> 挑拣某个提交重放到当前工作分支，就好像在当前分支上直接进行提交。
 
+## git rebase
 
+> 变基
+>
+> 一个强大且综合的命令，
+>
+> 具体语法是git rebase --onto <base> <sinse> <till>
+>
+> 表示将<since>到<till>上的提交放到<base>上
+>
+> 暂时就学到这
 
 # 注意事项
 
 ## `git push`时开加速器会报错
 
-用SSH也没用,只要你开了加速器.
+用SSH也没用,只要开了加速器.
 
 ## 设置SSH key
 

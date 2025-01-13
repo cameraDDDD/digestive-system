@@ -1,12 +1,4 @@
 # C语言函数库
-跳转到[C语言笔记](..\C语言笔记.md)
-
-
-
-
-
-
-
 [toc]
 
 
@@ -60,7 +52,12 @@ int max(int a,int b,int c) {
 ```c
 void swap(int *x,int *y){
    *x^=*y^=*x^=*y;
- }
+ }//两个地址指向同一个值时不能用
+void swap(int *a,int *b){
+	int temp=*b;
+	*b=*a;
+	*a=temp;
+}//这个可以
 ```
 
 
