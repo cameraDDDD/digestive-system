@@ -1,4 +1,4 @@
-# HTML5文档基本示例
+# HTML5文档基础
 
 ## 基本
 
@@ -56,30 +56,33 @@ HTML 链接使用`<a>`标签定义
 <a href="https://www.w3schools.com">This is a link</a>
 ```
 
-HTML images are defined with the `<img>` tag.
-
-The source file (`src`), alternative text (`alt`),  `width`, and `height` are provided as attributes:
-
 ## HTML 图像
-
 HTML 图像是使用 `<img>`tag 定义的。
 
-`src(路径)alt(替换文本：如果我们尝试显示不存在的图像，则将显示 alt 属性的值。)width(宽)height(高)`作为属性提供：
+| src  | 路径 |
+| ---- | ------ |
+|alt|替换文本：尝试显示不存在的图像，则将会显示 alt 属性的值。|
+|width|宽|
+|height|高|
 
 ### 例
 
 ```html
-<img src="w3schools.jpg" alt="W3Schools.com" width="10
+<img src="w3schools.jpg" alt="W3Schools.com" width="10"
 ```
 
 ## 空 HTML 元素
 
-没有内容的 HTML 元素称为空元素。
+没有内容的 HTML 元素称为空元素
 
-该标签定义一个换行符，而 是没有结束标签的空元素：`<br>`
+`<br>`标签定义一个换行符，是没有结束标签的空元素
 
 ## HTML 不区分大小写
 
-HTML 标记不区分大小写：表示与 .`<P>``<p>`
+HTML 标记不区分大小写`<P>`跟`<p>`效果是一样的
 
-HTML 标准不需要小写标记，但 W3C **建议**在 HTML 中使用小写，并且对于更严格的文档类型（如 XHTML）**要求**小写。
+**虽然HTML 标准不需要小写标记，但 W3C 建议在 HTML 中使用小写，并且对于更严格的文档类型（如 XHTML）要求小写**
+
+## 完整示例
+
+[HTML基本组成](HTML基本组成.md)

@@ -216,9 +216,9 @@ git checkout <name>
 
 # 注意事项
 
-## `git push`时开加速器会报错
+## `git push`时开全局代理
 
-用SSH也没用,只要开了加速器.
+要设置成全局模式
 
 ## 设置SSH key
 

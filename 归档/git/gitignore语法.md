@@ -1,5 +1,7 @@
 # gitignore语法
 
+文件名`.gitignore`(无后缀)
+
 举例：
 
 ```
