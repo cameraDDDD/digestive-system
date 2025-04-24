@@ -18,4 +18,4 @@
 
 ## 一步完成上面四个步骤
 
-`gcc hello.c -o hello`🤣
+`gcc hello.c -o hello`

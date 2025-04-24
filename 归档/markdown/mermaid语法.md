@@ -6,6 +6,37 @@
 
 ## 基本图表
 
+### 类图(Class Diagram)
+
+> 关键字`classdiagram`
+
+语法类似**java**,用class代码块把数据域包裹起来
+
+```mermaid
+classDiagram
+	class Milktea{
+		- isHot: boolean
+		
+		+ Milktea()
+		+ taste() void
+	}
+```
+
+属性和方法可通过 `+`（public）、`-`（private）、`#`（protect）来表示访问修饰符
+
+类之间的继承可通过 `类1 |> 类2`表示,如
+
+```mermaid
+classDiagram
+	class Milktea{
+		- isHot: boolean
+		
+		+ Milktea()
+		+ taste() void
+	}
+	Drink --|> Milktea
+```
+
 ### 流程图（Flowchart）
 
 >关键字`graph`

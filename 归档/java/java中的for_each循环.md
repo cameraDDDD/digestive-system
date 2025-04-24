@@ -29,3 +29,5 @@ for (int[] row : myNumbers) {
   }
 }
 ```
+
+而**foreach()**方法又是另一个概念
