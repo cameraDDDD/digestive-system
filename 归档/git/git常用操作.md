@@ -79,3 +79,6 @@ graph LR
    其中，HEAD@{1}使用了`reflog`的语法，表示HEAD的上一个指向的**提交对象**。可以通过`git reflog`查看HEAD的**日志**。
 
 7. *最后，可以用`qgit --all`看看提交历史*
+
+### 
+

@@ -30,4 +30,4 @@ https://github.com/microsoft/vscode-java-debug/issues/692
 
 短短一行
 
-![image-20250519101632408](C:\Users\kevin\Desktop\笔记\归档\图片\image-20250519101632408.png)
+![image-20250519101632408](C:\Users\kevin\Desktop\笔记\文档补充\图片\image-20250519101632408.png)
