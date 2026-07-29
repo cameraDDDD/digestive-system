@@ -1,20 +1,5 @@
-# 操作系统生成文件
-.DS_Store
-Thumbs.db
-Desktop.ini
-$RECYCLE.BIN/
-
-# 编辑器临时文件
-*.swp
-*.swo
-*~
-~$*.docx
-.idea/
-.vscode/
-*.tmp
+资源/
 
 # Claude Code
 .claude/
 
-# Typora
-*.assets/
