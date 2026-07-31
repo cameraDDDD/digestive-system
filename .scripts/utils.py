@@ -12,16 +12,8 @@ LAYERS = {
     "大便": "2-大便",
     "呕吐": "3-呕吐物",
     "呕吐物": "3-呕吐物",
-    "反刍": "3-呕吐物",
 }
 VALID_STATUSES = set(LAYERS.keys())
-
-# 3-呕吐物层各 status 对应的子目录
-VOMIT_SUBDIRS = {
-    "呕吐": "残渣",
-    "呕吐物": "残渣",
-    "反刍": "瘤胃",
-}
 
 
 def load_tags() -> set[str]:

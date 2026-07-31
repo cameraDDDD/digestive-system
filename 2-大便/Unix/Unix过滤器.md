@@ -2,7 +2,7 @@
 tags: [Unix]
 date: 2026-07-29
 source: ""
-status: 消化
+status: 大便
 ---
 
 # Unix过滤器

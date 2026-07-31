@@ -2,12 +2,10 @@
 tags: [网站搭建]
 date: 2026-07-29
 source: ""
-status: 消化
+status: 呕吐
 ---
 
 # Nginx入门
-
-
 
 ## 常用命令
 

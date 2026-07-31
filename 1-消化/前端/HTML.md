@@ -5,11 +5,91 @@ source: ""
 status: 消化
 ---
 
-# HTML知识点
+# HTML
 
 > [参考](https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax#%E5%9D%97%E7%BA%A7%E5%85%83%E7%B4%A0%E5%92%8C%E5%86%85%E8%81%94%E5%85%83%E7%B4%A0)
 
 [toc]
+
+## HTML文档基础
+
+所有的HTML5文档都要以`<!DOCTYPE html>`声明，
+
+HTML 文档本身以`<html>` 开头，以 `</html>`结尾，
+
+HTML 文档的可见部分位于 `<body>`和`</body>` 之间。
+
+### 例
+
+```html
+<!DOCTYPE html>
+<html>
+<body>
+
+<h1>My First Heading</h1>
+<p>My first paragraph.</p>
+
+</body>
+</html>
+```
+
+### `<!DOCTYPE>` 声明
+
+该声明表示文档类型，并帮助浏览器正确显示 Web 页面。`<!DOCTYPE>`
+
+它只能出现在页面顶部（在任何 HTML 标签之前）一次。
+
+该声明不区分大小写。`<!doctype>`
+
+HTML5 的声明是：`<!DOCTYPE html>`
+
+### HTML 标题
+
+HTML 标题使用`<h1>`到`<h6>`标记定义。
+
+`<h1>`定义最重要的标题。 `<h6>`定义最不重要的标题：
+
+#### 例
+
+```html
+<h1>This is heading 1</h1>
+<h2>This is heading 2</h2>
+<h3>This is heading 3</h3>
+```
+
+### HTML 链接
+
+HTML 链接使用`<a>`标签定义
+
+#### 例
+
+```html
+<a href="https://www.w3schools.com">This is a link</a>
+```
+
+### HTML 图像
+
+HTML 图像是使用 `<img>`tag 定义的。
+
+| src    | 路径                                  |
+| ------ | ------------------------------------- |
+| alt    | 替换文本：尝试显示不存在的图像，则将会显示 alt 属性的值。 |
+| width  | 宽                                    |
+| height | 高                                    |
+
+#### 例
+
+```html
+<img src="w3schools.jpg" alt="W3Schools.com" width="10" height="10">
+```
+
+### HTML 不区分大小写
+
+HTML 标记不区分大小写`<P>`跟`<p>`效果是一样的
+
+**虽然HTML 标准不需要小写标记，但 W3C 建议在 HTML 中使用小写，并且对于更严格的文档类型（如 XHTML）要求小写**
+
+---
 
 ## 块级元素和内联元素
 
@@ -40,11 +120,11 @@ status: 消化
 
 `<em>`是一个内联元素，而`</p>`是一个块级元素.
 
-> **备注：** HTML5 重新定义了元素的类别：见[元素内容分类](https://html.spec.whatwg.org/multipage/indices.html#element-content-categories)。尽管这些新的定义更精确，但却比上述的“块级元素”和“内联元素”更难理解，因此在之后的讨论中仍使用旧的定义
+> **备注：** HTML5 重新定义了元素的类别：见[元素内容分类](https://html.spec.whatwg.org/multipage/indices.html#element-content-categories)。尽管这些新的定义更精确，但却比上述的"块级元素"和"内联元素"更难理解，因此在之后的讨论中仍使用旧的定义
 
 块级元素和内联元素由css的display属性值决定，块级元素是block，内联元素是inline。
 
-
+---
 
 ## 空元素
 
@@ -61,6 +141,10 @@ status: 消化
   alt="Firefox 图标" />
 
 在HTML规范里,空元素的标签末尾不需要加/,但当你希望你的 HTML 是有效的 XML 时，这么做也没问题。因为XML要求空元素末尾要加/,**建议不要加/**
+
+没有内容的 HTML 元素称为空元素，`<br>`标签定义一个换行符，是没有结束标签的空元素
+
+---
 
 ## 属性
 
@@ -80,7 +164,7 @@ status: 消化
 </p>
 ```
 
-
+---
 
 ## 头部
 
@@ -124,7 +208,7 @@ title元素的内容是一项元数据，用于表示整个 HTML 文档的标题
 
 ### meta元素
 
-元数据就是描述数据的数据,而HTML有一个“官方的”方式来为一个文档添加元数据——meta标签
+元数据就是描述数据的数据,而HTML有一个"官方的"方式来为一个文档添加元数据--meta标签
 
 如:
 
@@ -176,8 +260,6 @@ description类型的meta通常被用在搜索引擎中描述网页
 
 文件名嵌入哈希值方便浏览器进行缓存优化
 
-
-
 ### 应用CSS
 
 #### 示例
@@ -200,7 +282,7 @@ description类型的meta通常被用在搜索引擎中描述网页
 
 **defer**表示在解析完成 HTML 后再加载 JavaScript,这样就可以确保不会因为 JavaScript 试图访问页面上不存在的 HTML 元素而产生错误
 
-
+---
 
 ## 列表
 
@@ -247,13 +329,14 @@ html中有三种类型的列表：无序列表、有序列表和描述列表
   <li>把大象装进去</li>
   <li>关闭冰箱门</li>
 </ol>
+
 注意,ol元素和ul元素只能包含li元素
 
 ### 描述列表
 
 描述列表的目的是标记一组项目及其相关描述,如术语和定义或问题和答案
 
-描述列表使用与其他列表类型不同的包裹标签——`<dl>`(**description term**)元素包裹;此外,每一项都用`<dt>`(**description term**)元素包裹.每个描述都用`<dd>`(**description definition**)元素包裹
+描述列表使用与其他列表类型不同的包裹标签--`<dl>`(**description term**)元素包裹;此外,每一项都用`<dt>`(**description term**)元素包裹.每个描述都用`<dd>`(**description definition**)元素包裹
 
 #### 示例
 
@@ -295,6 +378,82 @@ html中有三种类型的列表：无序列表、有序列表和描述列表
   </dd>
 </dl>
 
+---
+
+## 常见标签
+
+### em
+
+<em>斜体</em>
+
+#### 示例
+
+```html
+<em>斜体</em>
+```
+
+如果仅仅为了获得斜体样式而不增加语义辅助,可以使用`<span>`元素和一些 CSS，或者是`<i>`元素
+
+### strong
+
+<strong>加粗</strong>
+
+```html
+<strong>加粗</strong>
+```
+
+<b>b标签也可以加粗,但是没有语义</b>
+
+### span和div
+
+<p>span元素和div元素都没有语义,span标签通常用于对<span style="color: red;">一小段文字</span>进行包裹,主要用于局部样式控制或 JavaScript 操作</p>
+
+```html
+<p>span元素和div元素都没有语义,span标签通常用于对<span style="color: red;">一小段文字</span>进行包裹</p>
+```
+
+span是行内元素,div是块级元素
+
+### mark
+
+<mark>高亮</mark>
+
+```html
+<mark>高亮</mark>
+```
+
+### u
+
+<u>下划线</u>
+
+```html
+<u>下划线</u>
+```
+
+### a
+
+<a>链接</a>
+
+如果把一个img元素放在a标记之间,这个图像就会像文本一样可单击
+
+### q
+
+<q>引用</q>
+
+被q标签包裹的文本表示被引用,浏览器会以双引号包裹它们
+
+### blockquote
+
+<blockquote>长引用
+</blockquote>
+
+在浏览器中表现为整块缩进
+
+### br
+
+换行
+
+---
 
 ## 文档与网站架构
 
@@ -306,6 +465,8 @@ html中有三种类型的列表：无序列表、有序列表和描述列表
 + `<aside>`:侧边栏,经常嵌套在`main`中
 + `<footer>`:页脚
 
+---
+
 ## 字符实体
 
 在HTML中,有时想要打出<>这两个字符,这时就可以使用字符实体(character entity)
@@ -313,10 +474,10 @@ html中有三种类型的列表：无序列表、有序列表和描述列表
 ### 示例
 
 ```html
-<p> The &lt;html&gt; element rocks.</p>
+<p> The &lt;html&gt; element rocks.</p>
 ```
 
-<p> The &lt;html&gt; element rocks.</p>
+<p> The &lt;html&gt; element rocks.</p>
 
 &则是`&amp;`
 
@@ -330,9 +491,11 @@ html中有三种类型的列表：无序列表、有序列表和描述列表
 
 &#100;
 
+---
+
 ## Web表单
 
-web 表单是由一个或多个**表单控件**（有时称为**小部件**），以及一些有助于构建整个表单的附加元素组成——通常被称为 **HTML 表单**。这些控件可以是文本字段（单行或多行）、选择框、按钮、复选框或单选按钮，大部分是使用input元素创建的，尽管还有一些其他元素需要学习。
+web 表单是由一个或多个**表单控件**（有时称为**小部件**），以及一些有助于构建整个表单的附加元素组成--通常被称为 **HTML 表单**。这些控件可以是文本字段（单行或多行）、选择框、按钮、复选框或单选按钮，大部分是使用input元素创建的，尽管还有一些其他元素需要学习。
 
 ### form元素
 
@@ -399,3 +562,110 @@ button元素用于完成最后的表单提交
 + 单击 `type` 属性定义为 `submit` 值（也是默认值）的按钮会发送表单的数据到form元素的 `action` 属性所定义的网页。
 + 单击 `type` 属性定义为 `reset` 值的按钮 将所有表单小部件重新设置为它们的默认值。从用户体验的角度来看，这被认为是一种糟糕的做法。
 + 单击 `type` 属性定义为 `button` 值的按钮，不会发生任何事！这听起来很傻，但是用 JavaScript 构建定制按钮非常有用。
+
+---
+
+## 完整示例
+
+下面是一段结合 HTML 与 CSS 的完整示例：
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body {
+  background-color: lightblue;
+}
+
+h1 {
+  color: white;
+  text-align: center;
+}
+
+p {
+  font-family: verdana;
+  font-size: 20px;
+}
+</style>
+</head>
+<body>
+
+<h1>My First CSS Example</h1>
+<p>This is a paragraph.</p>
+
+</body>
+</html>
+```
+
+下面是对这段代码逐行的详细讲解：
+
+------
+
+### **HTML部分**
+
+#### `<!DOCTYPE html>`
+
++ **作用**：告诉浏览器使用哪种HTML版本来解析文档。
+   这是一种声明，指定当前文档是HTML5。
+
+#### `<html>`
+
++ **作用**：定义HTML文档的根元素，所有内容都放在这个标签内。
+
+#### `<head>`
+
++ **作用**：包含文档的元信息（meta information），比如标题、样式表、脚本等，这部分内容不会直接显示在网页中。
+
+#### `<style>`
+
++ **作用**：嵌入CSS样式，用于定义HTML元素的外观。
+
+------
+
+### **CSS部分**
+
+CSS是用来控制网页样式的，这里通过`<style>`标签定义了页面的样式规则：
+
+#### `body { background-color: lightblue; }`
+
++ **选择器**：`body`，选中整个网页的背景。
++ **规则**：设置网页背景颜色为浅蓝色（`lightblue`）。
+
+#### `h1 { color: white; text-align: center; }`
+
++ **选择器**：`h1`，选中所有的一级标题。
+
++ **规则**：
++ `color: white;` 将标题文字设置为白色。
++ `text-align: center;` 将标题内容居中对齐。
+
+#### `p { font-family: verdana; font-size: 20px; }`
+
++ **选择器**：`p`，选中所有段落。
+
++ **规则**：
++ `font-family: verdana;` 设置段落字体为Verdana。
++ `font-size: 20px;` 将段落文字的大小设置为20像素。
+
+------
+
+### **HTML内容部分**
+
+#### `<body>`
+
++ **作用**：定义网页的主体内容，所有可见内容都放在这个标签内。
+
+#### `<h1>My First CSS Example</h1>`
+
++ **作用**：这是一个一级标题，显示文字"**My First CSS Example**"，应用了前面定义的`h1`样式规则（白色、居中）。
+
+#### `<p>This is a paragraph.</p>`
+
++ **作用**：这是一个段落，显示文字"**This is a paragraph.**"，应用了前面定义的`p`样式规则（Verdana字体，20像素大小）。
+
+------
+
+### 总结
+
+这段代码会创建一个简单的网页，包含一个蓝色背景的页面，中间有一个白色居中的标题"**My First CSS Example**"，以及一个段落"**This is a paragraph.**"使用了Verdana字体和较大的文字大小。每一部分都由HTML结构定义内容，CSS负责装饰和布局。

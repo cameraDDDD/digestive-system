@@ -2,14 +2,10 @@
 tags: [前端]
 date: 2026-07-29
 source: ""
-status: 消化
+status: 大便
 ---
 
 # JavaScript基本语法
-
-
-
-
 
 ## 声明
 

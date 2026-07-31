@@ -2,7 +2,7 @@ import sys
 from pathlib import Path
 
 from utils import (
-    ROOT_DIR, LAYERS, VALID_STATUSES, VOMIT_SUBDIRS,
+    ROOT_DIR, LAYERS, VALID_STATUSES,
     load_tags, find_md_files, parse_frontmatter,
 )
 
@@ -17,7 +17,6 @@ STATUS_DIR_MAP = {
     "大便": "2-大便",
     "呕吐": "3-呕吐物",
     "呕吐物": "3-呕吐物",
-    "反刍": "3-呕吐物",
 }
 
 
@@ -99,12 +98,11 @@ def main():
                         f"{rel_path}: 文件在 {current_layer}/ 根目录，应放入 tag 子目录"
                     )
 
-            # 3-呕吐物 的文件须在正确的子目录中（残渣/或瘤胃/）
+            # 3-呕吐物 的文件须直接放在根目录下（扁平化，无子目录）
             if current_layer == LAYERS["呕吐"]:
-                expected_subdir = VOMIT_SUBDIRS.get(status)
-                if expected_subdir and file_path.parent.name != expected_subdir:
+                if file_path.parent.name != current_layer:
                     issues.append(
-                        f"{rel_path}: status 为 '{status}' 应在 3-呕吐物/{expected_subdir}/ 下"
+                        f"{rel_path}: 3-呕吐物为扁平结构，文件应直接放在 {current_layer}/ 下"
                     )
 
     # 输出报告

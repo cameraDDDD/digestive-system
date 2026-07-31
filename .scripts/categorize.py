@@ -3,7 +3,7 @@ import shutil
 import sys
 from pathlib import Path
 
-from utils import ROOT_DIR, LAYERS, VALID_STATUSES, VOMIT_SUBDIRS, load_tags, find_md_files, parse_frontmatter, get_first_tag
+from utils import ROOT_DIR, LAYERS, VALID_STATUSES, load_tags, find_md_files, parse_frontmatter, get_first_tag
 
 # Windows 终端默认可能使用 GBK，强制 UTF-8 输出
 if hasattr(sys.stdout, "reconfigure"):
@@ -33,9 +33,8 @@ def resolve_target_path(file_path: Path, status: str, first_tag: str | None, mod
     base_dir = ROOT_DIR / LAYERS[status]
     if status == "摄取":
         return base_dir / file_path.name
-    if status in ("呕吐", "呕吐物", "反刍"):
-        subdir = VOMIT_SUBDIRS[status]
-        return base_dir / subdir / file_path.name
+    if status in ("呕吐", "呕吐物"):
+        return base_dir / file_path.name
 
     if not first_tag:
         return None
