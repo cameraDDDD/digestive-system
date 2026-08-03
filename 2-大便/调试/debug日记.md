@@ -13,3 +13,12 @@ status: 大便
 
 无法使用java25新特性,打开 VS Code，按 Ctrl+Shift+P -> 输入并选择 “Java: Configure Java Runtime”,找一下,把release改成25(需要更新插件)
 
+## 2026-8-3
+
+问题：Claude Code使用第三方模型时无法使用WebFetch工具，简单来说就是无法拉取网页
+
+原因：Claude Code会向claude.ai进行网站的安全校验
+
+解决方案：在 ~/.claude/settings.json 中加入一行 "skipWebFetchPreflight": true
+
+参考：https://zhuanlan.zhihu.com/p/2012819798686454483

@@ -1,17 +1,13 @@
 ---
-tags: [markdown]
+tags: [通识,markdown]
 date: 2026-07-29
-source: ""
+source: "https://markdown.com.cn/extended-syntax/task-lists.html"
 status: 大便
 ---
-
-
 
 # Markdown 进阶语法
 
 [toc]
-
-[官方文档](https://markdown.com.cn/extended-syntax/task-lists.html)
 
 ## 表格
 

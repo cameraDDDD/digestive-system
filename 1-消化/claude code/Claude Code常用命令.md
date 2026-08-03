@@ -1,13 +1,11 @@
 ---
 tags: [claude code]
 date: 2026-07-29
-source: ""
+source: "https://lcnaoyjp4e3z.feishu.cn/wiki/MtJlwX0B5iy6y9k5GZTcdjSknTd"
 status: 消化
 ---
 
 # Claude Code常用命令
-
-> 参考链接：https://lcnaoyjp4e3z.feishu.cn/wiki/MtJlwX0B5iy6y9k5GZTcdjSknTd
 
 ### 以最高权限启动
 
@@ -75,3 +73,10 @@ Esc
 /context
 ```
 
+### 切换思考强度
+
+```txt
+/effort
+```
+
+部分模型的思考强度档数可能没那么多

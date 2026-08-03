@@ -1,15 +1,11 @@
 ---
-tags: [markdown]
+tags: [通识,markdown]
 date: 2026-07-29
 source: ""
 status: 大便
 ---
 
 # Mermaid语法入门
-
-
-
-
 
 ## 基本图表
 
