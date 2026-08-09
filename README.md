@@ -64,7 +64,15 @@ status: 摄取|消化|大便|呕吐
 
 ## 自动化脚本
 
-`.scripts/` 目录下提供了两个维护脚本。
+`.scripts/` 目录下提供了三个维护脚本。
+
+### 中文逗号修复
+
+```bash
+python .scripts/fix_commas.py
+```
+
+将 frontmatter 中 tags 的中文逗号 `，` 替换为英文逗号 `, `。
 
 ### 合规检查
 
@@ -78,29 +86,19 @@ python .scripts/check.py
 - 检查非摄取层文件 `tags` 不能为空
 - 检查 `1-消化` / `2-大便` 的文件是否已放入 tag 子目录
 - 检查 `3-呕吐物` 的文件是否直接放在根目录下（无子目录）
-- 自动将 `tags` 中的中文逗号 `，` 修复为英文逗号 `,`
+- 检测 tags 中是否含中文逗号（只报告，由 `fix_commas.py` 修复）
 
 ### 自动归类文件
 
-提供两种模式，默认都是 dry-run（只预览不移动），加上 `--apply` 才真正执行。
-
-**仅整理现有层级**（只整理 `1-消化/` 和 `2-大便/` 的子目录）：
-
 ```bash
-python .scripts/categorize.py --organize
-python .scripts/categorize.py --organize --apply
+python .scripts/categorize.py
 ```
 
-**按 status 完全归类**（根据 `status` 跨层移动文件）：
-
-```bash
-python .scripts/categorize.py --full
-python .scripts/categorize.py --full --apply
-```
+按 `status` 跨层移动文件到正确目录，直接执行（无预览）。
 
 归类规则：
 - `status: 摄取` → `0-摄取/`（扁平）
-- `status: 呕吐` / `呕吐物` → `3-呕吐物/`（扁平）
+- `status: 呕吐` → `3-呕吐物/`（扁平）
 - `status: 消化` → `1-消化/<tags[0]>/`
 - `status: 大便` → `2-大便/<tags[0]>/`
 - 多标签文件只使用 `tags` 数组的第一个标签

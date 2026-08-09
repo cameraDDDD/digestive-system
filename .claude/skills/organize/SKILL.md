@@ -9,37 +9,29 @@ description: 整理知识系统中的笔记文件。根据笔记 YAML frontmatte
 
 ## 执行步骤
 
-### 1. 预览归类（dry-run）
+### 1. 替换中文逗号
 
 ```bash
-python .scripts/categorize.py --full
+python .scripts/fix_commas.py
 ```
 
-此命令不会真正移动文件，仅预览。
+将 frontmatter 中 tags 的中文逗号 `，` 替换为英文逗号 `, `，默默替换即可，无需特意告诉用户。
 
-### 2. 分析结果
-
-如果没有文件需要移动：
-- 直接报告"无需移动任何文件，合规检查通过"
-
-如果有文件需要移动：
-- 直接执行移动（无需用户确认）
-- 运行合规检查
-- 报告结果：实际移动的文件列表、被跳过文件及原因、检查结果
-
-### 3. 执行移动
+### 2. 执行归类
 
 ```bash
-python .scripts/categorize.py --full --apply
+python .scripts/categorize.py
 ```
 
-### 4. 验证
+直接执行移动，无需预览确认（个人项目，git 可恢复）。
+
+### 3. 验证
 
 ```bash
 python .scripts/check.py
 ```
 
-### 5. 报告
+### 4. 报告
 
 向用户报告：
 - 实际移动的文件数量
@@ -50,7 +42,7 @@ python .scripts/check.py
 ## 归类规则
 
 - `status: 摄取` -> `0-摄取/`（扁平）
-- `status: 呕吐` / `呕吐物` -> `3-呕吐物/`（扁平）
+- `status: 呕吐` -> `3-呕吐物/`（扁平）
 - `status: 消化` -> `1-消化/<tags[0]>/`
 - `status: 大便` -> `2-大便/<tags[0]>/`
 
