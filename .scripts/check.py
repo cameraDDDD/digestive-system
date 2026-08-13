@@ -32,6 +32,9 @@ def main():
         data, raw_fm, body = parse_frontmatter(file_path)
 
         if data is None:
+            # 摄取层允许无 frontmatter（原始素材可直接扔入）
+            if file_path.parent.name == LAYERS["摄取"]:
+                continue
             issues.append(f"{rel_path}: 无法解析 YAML frontmatter")
             continue
 

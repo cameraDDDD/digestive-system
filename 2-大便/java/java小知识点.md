@@ -263,3 +263,11 @@ public @interface MyAnnotation{
 + 如果条件为false,则抛出一个`AssertionError`错误
 + 使用`catch (Throwable t) { ... }`捕获Error,虽然不推荐使用,但知道多一点也挺好
 + `assert`就像发烧,在身体出大问题之前引起人们的注意
+
+## 零散知识点汇集
+
++ 除了for each遍历,还有一个更简单的方法打印数组的所有值,那就是`Arrays.toString(nums)`静态方法,相当于python直接print数组,多维数组可以用功能更强大的`Arrays.deepToString()`
+
++ 拷贝数组可以用同样来自Arrays的静态方法`Arrays.copyOf(nums,nums.length)`,第二个参数是新数组的长度,因此这个方法通常用来增加数组大小
+
++ 线程睡眠可以用静态方法`Thread.sleep(1000)`,也可以用`TimeUnit.SECONDS.sleep(1)`,这是一个调用前者的枚举类方法

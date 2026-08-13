@@ -1,6 +1,7 @@
 ---
 name: organize
 description: 整理知识系统中的笔记文件。根据笔记 YAML frontmatter 中的 status 和 tags 自动归类到正确的目录层级。当用户想要整理、归位、清理笔记文件结构时使用此 skill。
+disable-model-invocation:true #
 ---
 
 # 整理知识系统
