@@ -2,7 +2,7 @@
 tags: [java]
 date: 2026-07-29
 source: ""
-status: 大便
+status: 呕吐
 ---
 
 # 算法笔记
@@ -56,8 +56,6 @@ public class Stack<Item> implements Iterable<Item>{
         }
         public void remove(){}//无需实现
     }
-
 }
-
 ```
 

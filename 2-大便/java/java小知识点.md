@@ -41,6 +41,30 @@ status: 大便
 + 增强型 `for` 循环（`for-each`）是为集合类型（如 `List`）而设计的,而不是 `Iterator`.增强型 `for` 循环底层会自动使用 `Iterator`,但是不能直接将 `Iterator` 传给它
 + 迭代器类在使用中访问集合类,用迭代器的`remove`方法可以删除与之关联的集合类中的元素
 
+## for-each 循环
+
++ 语法：`for (type variable : arrayOrCollection) { ... }`,冒号相当于 Python 里的 `in`
+
+  ```java
+  String[] cars = {"Volvo", "BMW", "Ford", "Mazda"};
+  for (String s : cars) {
+    System.out.println(s);
+  }
+  ```
+
++ 二维数组的 for-each 需要嵌套
+
+  ```java
+  int[][] myNumbers = { {1, 2, 3, 4}, {5, 6, 7} };
+  for (int[] row : myNumbers) {
+    for (int i : row) {
+      System.out.println(i);
+    }
+  }
+  ```
+
++ 注意与集合的 `forEach()` 方法区分开,它们是两个不同的概念
+
 ## 包装器
 
 + `int`是原始类型,而`Integer`是包装器类
@@ -227,6 +251,38 @@ public @interface MyAnnotation{
 + 子类变量不能存储父类引用,父类变量可以存储子类引用
 + 在同一个构造方法中,不能同时出现this()和super()
 + 有参构造方法默认调用父类的无参
+
+## 构造函数
+
++ 构造函数是初始化对象的特殊方法,由`new`关键字调用,没有返回值
++ 如果不手动编写构造函数,Java 会自动生成一个无参构造函数
++ 自行创建有参构造函数可用于设定属性初值
+
+  ```java
+  public class Main {
+    int x;
+    public Main(int a) {
+      x = a;
+    }
+  }
+  ```
+
+## static
+
++ `static`方法可以不创建实例直接调用,本质上就是绑定在类上的函数
++ `static`和`public`是正交的概念：static 描述是否依赖实例,public 描述访问权限
++ 静态方法中不能直接访问实例方法和实例变量,只能访问静态成员
+
+  ```java
+  public class Main {
+    static void myStaticMethod() {
+      System.out.println("无需创建对象即可调用");
+    }
+    public void myInstanceMethod() {
+      System.out.println("必须通过对象调用");
+    }
+  }
+  ```
 
 ## final
 

@@ -5,6 +5,8 @@ source: ""
 status: 大便
 ---
 
+# 使用 GitHub 个人访问令牌（PAT）推送私有仓库代码
+
 ### **使用 GitHub 个人访问令牌（PAT）推送私有仓库代码**
 
 GitHub 不再支持直接使用账号密码进行身份验证，所以需要使用 **Personal Access Token (PAT)** 来代替密码进行身份验证。下面是详细的操作步骤：

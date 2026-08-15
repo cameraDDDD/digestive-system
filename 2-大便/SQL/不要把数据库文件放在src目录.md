@@ -5,6 +5,8 @@ source: ""
 status: 大便
 ---
 
+# 不要把数据库文件放在src目录
+
 你这次的错误是：
 
 > ❗ `java.nio.file.FileSystemException: ...: 另一个程序已锁定文件的一部分，进程无法访问。`

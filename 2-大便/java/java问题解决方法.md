@@ -5,6 +5,8 @@ source: ""
 status: 大便
 ---
 
+# java问题解决方法
+
 ## vscode显示找不到主类
 
 ### 原因
@@ -25,16 +27,3 @@ https://github.com/microsoft/vscode-java-debug/issues/692
 
 包里有类重名了
 
-## 中文乱码
-
-### 原因
-
-命令行的输入到`String`里已经乱了,就算命令行的编码是"UTF-8"也不行
-
-<video src="C:\Users\kevin\Desktop\笔记\文档补充\视频\中文乱码.mp4"></video>
-
-### 解决方法
-
-短短一行
-
-![image-20250519101632408](C:\Users\kevin\Desktop\笔记\文档补充\图片\image-20250519101632408.png)

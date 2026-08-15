@@ -5,6 +5,8 @@ source: ""
 status: 大便
 ---
 
+# 为什么String的substring方法是左闭右开
+
 Java 的 `substring(beginIndex, endIndex)` 之所以是**左闭右开** `[beginIndex, endIndex)`，主要是出于 **一致性**、**简化实现** 和 **减少出错** 三个方面的考虑。
 
 ------

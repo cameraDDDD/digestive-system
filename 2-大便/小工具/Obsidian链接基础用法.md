@@ -5,6 +5,8 @@ source: ""
 status: 大便
 ---
 
+# Obsidian链接基础用法
+
 在 Obsidian 中，链接的进阶用法可以帮助你更好地组织和关联笔记。以下是一些进阶链接的用法：
 
 ~~Obsidian太花了,Typora更好用~~

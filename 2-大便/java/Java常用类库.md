@@ -2,7 +2,7 @@
 tags: [java]
 date: 2026-08-13
 source: ""
-status: 摄取
+status: 大便
 ---
 
 # Java常用类库
@@ -11,9 +11,7 @@ status: 摄取
 
 ## lang包
 
-### Math类
-
-> 来自 `java.lang.Math`，无需导入
+### Math
 
 #### 常用方法
 
@@ -29,9 +27,7 @@ status: 摄取
 | `Math.floor(x)` | 向下取整 |
 | `Math.random()` | 返回 [0.0, 1.0) 之间的随机数 |
 
-#### Math.random()
-
-返回一个介于 0.0（含）和 1.0（不含）之间的随机数。
+如`Math.random()`返回一个介于 0.0（含）和 1.0（不含）之间的随机数。
 
 ```java
 int randomNum = (int)(Math.random() * 101);  // 0 to 100
@@ -41,9 +37,7 @@ int randomNum = (int)(Math.random() * 101);  // 0 to 100
 
 > 自底向上
 
-### 字节输入流
-
-#### InputStream
+### InputStream
 
 是字节流的抽象基类，提供了最基本的读取方法
 
@@ -83,7 +77,7 @@ class ReadBytes {
 }
 ```
 
-#### BufferedInputStream
+### BufferedInputStream
 
 字节流的加强版本，增加缓冲区，减少底层访问次数，提高性能。通常包装在其他输入流外部（例如 `FileInputStream`）。
 
@@ -94,7 +88,7 @@ BufferedInputStream(InputStream in)           // 默认缓冲区 8192 字节
 BufferedInputStream(InputStream in, int size) // 自定义缓冲区大小
 ```
 
-#### DataInputStream
+### DataInputStream
 
 可以解析字节，能够读取 Java 基本类型：
 
@@ -121,9 +115,9 @@ public class TestDataOutputStream {
 
 **注意**：DataInputStream 还有个读取字符串的 `readUTF()` 方法，但该方法只能读取由 `DataOutputStream.writeUTF()` 写入的字符串，因为前两个字节是字符串长度。
 
-### 字节输出流
+---
 
-#### OutputStream
+### OutputStream
 
 字节输出流的抽象基类
 
@@ -142,7 +136,7 @@ void close()                            // 关闭流
 | **FileOutputStream** | 文件 | 向文件写入字节 |
 | **ByteArrayOutputStream** | 内存字节数组 | 缓存数据 |
 
-#### BufferedOutputStream
+### BufferedOutputStream
 
 带缓冲的字节输出流，减少底层写入次数
 
@@ -151,7 +145,7 @@ BufferedOutputStream(OutputStream out)           // 默认缓冲区
 BufferedOutputStream(OutputStream out, int size) // 自定义缓冲区
 ```
 
-#### DataOutputStream
+### DataOutputStream
 
 写入 Java 基本类型到字节流
 
@@ -164,9 +158,9 @@ writeBoolean(boolean v) // 写入布尔
 writeUTF(String s)   // 写入 UTF-8 字符串（含长度前缀）
 ```
 
-### 字符输入流
+---
 
-#### Reader
+### Reader
 
 是处理字符流的抽象基类
 
@@ -175,7 +169,7 @@ int read()                    // 读取单个字符（0~65535），返回-1表�
 int read(char[] cbuf)         // 将字符读入数组，返回读取的字符数
 ```
 
-#### InputStreamReader
+### InputStreamReader
 
 桥接类，将字节流转换为字符流，可以指定字符集
 
@@ -183,7 +177,7 @@ int read(char[] cbuf)         // 将字符读入数组，返回读取的字符�
 new InputStreamReader(new FileInputStream("test.txt"), "UTF-8")
 ```
 
-#### BufferedReader
+### BufferedReader
 
 继承自 Reader，带缓冲的字符输入流，默认缓冲区 8192 个字符（8KB）
 
@@ -194,9 +188,9 @@ BufferedReader(Reader in, int size) // 自定义缓冲区大小
 
 参数 `Reader in` 可以是 `FileReader`、`InputStreamReader`、`StringReader` 等。
 
-### 字符输出流
+---
 
-#### Writer
+### Writer
 
 字符输出流的抽象基类
 
@@ -209,7 +203,7 @@ void flush()                            // 刷新缓冲区
 void close()                            // 关闭流
 ```
 
-#### OutputStreamWriter
+### OutputStreamWriter
 
 桥接类，将字符流转换为字节流
 
@@ -217,7 +211,7 @@ void close()                            // 关闭流
 new OutputStreamWriter(new FileOutputStream("test.txt"), "UTF-8")
 ```
 
-#### BufferedWriter
+### BufferedWriter
 
 带缓冲的字符输出流
 
@@ -226,7 +220,7 @@ BufferedWriter(Writer out)           // 默认缓冲区
 BufferedWriter(Writer out, int size) // 自定义缓冲区
 ```
 
-### IO类关系速查
+> IO类关系速查
 
 | 类型 | 字节流（抽象基类） | 字符流（抽象基类） |
 |------|-------------------|-------------------|
@@ -237,9 +231,7 @@ BufferedWriter(Writer out, int size) // 自定义缓冲区
 | 基本类型 | DataInputStream / DataOutputStream | — |
 | 桥接 | — | InputStreamReader / OutputStreamWriter |
 
-### File类
-
-> 来自 `java.io.File`
+### File
 
 | 方法 | 返回类型 | 描述 |
 |------|----------|------|
@@ -368,7 +360,9 @@ conn.disconnect();
 
 ### HashMap
 
-#### merge(key, value, remappingFunction)
+#### 常用方法
+
++ merge(key, value, remappingFunction)
 
 如果 key 不存在，就放进去；如果 key 已存在，就用函数把"旧值 + 新值"合并成一个新值。
 
@@ -386,8 +380,6 @@ cnt.merge(a[i], 1, Integer::sum); // 如果没有这个键值对，则初始化�
 
 ### Deque
 
-> 来自 `java.util.Deque`
-
 **Double-Ended Queue（双端队列）**，可以在两端添加和删除元素。
 
 #### 常见实现类
@@ -397,7 +389,7 @@ cnt.merge(a[i], 1, Integer::sum); // 如果没有这个键值对，则初始化�
 | `ArrayDeque` | 基于数组，常用，效率高，不允许存 `null` |
 | `LinkedList` | 基于链表，也可用于栈/队列 |
 
-#### 实现栈
+#### 作为栈的用法
 
 | 方法名 | 作用 | 等价方法 |
 |--------|------|----------|

@@ -5,6 +5,8 @@ source: ""
 status: 大便
 ---
 
+# 如何用xml装配bean
+
 假设有
 
 ```java

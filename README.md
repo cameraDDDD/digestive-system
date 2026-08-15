@@ -66,7 +66,7 @@ status: 摄取|消化|大便|呕吐
 
 ## 自动化脚本
 
-`.scripts/` 目录下提供了三个维护脚本。
+`.scripts/` 目录下提供了四个维护脚本。
 
 ### 中文逗号修复
 
@@ -104,4 +104,12 @@ python .scripts/categorize.py
 - `status: 消化` → `1-消化/<tags[0]>/`
 - `status: 大便` → `2-大便/<tags[0]>/`
 - 多标签文件只使用 `tags` 数组的第一个标签
+
+### 一级标题补全
+
+```bash
+python .scripts/add_titles.py
+```
+
+为没有一级标题的笔记添加标题：若笔记缺少 `# 标题`，则用文件名（不含扩展名）作为一级标题插入到 YAML frontmatter 之后（无 frontmatter 则插入到文件开头）。代码块中的 `#` 行（如 `#include`）不会被误判为标题。
 

@@ -5,6 +5,8 @@ source: ""
 status: 大便
 ---
 
+# Shell选项
+
 ## shell选项:set -o,set +o
 
 > o代表option

@@ -45,7 +45,7 @@ Spring 提供了两种常见的 Controller 注解：
 
 2. **`@RestController`**：
    - 是 `@Controller` 的增强版，专门用于 RESTful API，返回的数据直接作为 HTTP 响应体（通常是 JSON 或 XML）。
-   - 它是 `@Controller` 和 `@ResponseBody` 的组合。
+   - **相当于 `@Controller` 和 `@ResponseBody` 两个注解。**
    - 示例：
      ```java
      import org.springframework.web.bind.annotation.GetMapping;
