@@ -2,7 +2,7 @@
 tags: [前端]
 date: 2026-07-29
 source: ""
-status: 消化
+status: 大便
 ---
 
 # HTML
@@ -19,7 +19,7 @@ HTML 文档本身以`<html>` 开头，以 `</html>`结尾，
 
 HTML 文档的可见部分位于 `<body>`和`</body>` 之间。
 
-### 例
+**例**
 
 ```html
 <!DOCTYPE html>
@@ -49,7 +49,7 @@ HTML 标题使用`<h1>`到`<h6>`标记定义。
 
 `<h1>`定义最重要的标题。 `<h6>`定义最不重要的标题：
 
-#### 例
+**例**
 
 ```html
 <h1>This is heading 1</h1>
@@ -61,7 +61,7 @@ HTML 标题使用`<h1>`到`<h6>`标记定义。
 
 HTML 链接使用`<a>`标签定义
 
-#### 例
+**例**
 
 ```html
 <a href="https://www.w3schools.com">This is a link</a>
@@ -77,7 +77,7 @@ HTML 图像是使用 `<img>`tag 定义的。
 | width  | 宽                                    |
 | height | 高                                    |
 
-#### 例
+**例**
 
 ```html
 <img src="w3schools.jpg" alt="W3Schools.com" width="10" height="10">
@@ -241,8 +241,6 @@ description类型的meta通常被用在搜索引擎中描述网页
 
 ### 网页图标
 
-#### 示例
-
 ```html
 <link rel="icon" href="favicon.ico" type="image/x-icon" />
 ```
@@ -262,8 +260,6 @@ description类型的meta通常被用在搜索引擎中描述网页
 
 ### 应用CSS
 
-#### 示例
-
 ```html
 <link rel="stylesheet" href="my-css-file.css" />
 ```
@@ -271,8 +267,6 @@ description类型的meta通常被用在搜索引擎中描述网页
 `rel="stylesheet"`表明这是文档的样式表,而`href`包含了样式表文件的路径
 
 ### 应用JavaScript
-
-#### 示例
 
 ```html
 <script src="my-js-file.js" defer></script>
@@ -291,8 +285,6 @@ html中有三种类型的列表：无序列表、有序列表和描述列表
 ### 无序列表(ordered list)
 
 每份无序列表从`<ul>`元素开始,然后用`<li>`**(list item)**元素把每个列出的项包裹起来
-
-#### 示例
 
 ```html
 <ul>
@@ -313,8 +305,6 @@ html中有三种类型的列表：无序列表、有序列表和描述列表
 ### 有序列表(unordered list)
 
 有序列表的结构与无序列表一样,除了用`<ol>`元素而不是`<ul>`元素包裹列表
-
-#### 示例
 
 ```html
 <ol>
@@ -337,8 +327,6 @@ html中有三种类型的列表：无序列表、有序列表和描述列表
 描述列表的目的是标记一组项目及其相关描述,如术语和定义或问题和答案
 
 描述列表使用与其他列表类型不同的包裹标签--`<dl>`(**description term**)元素包裹;此外,每一项都用`<dt>`(**description term**)元素包裹.每个描述都用`<dd>`(**description definition**)元素包裹
-
-#### 示例
 
 ```html
 <dl>
@@ -385,8 +373,6 @@ html中有三种类型的列表：无序列表、有序列表和描述列表
 ### em
 
 <em>斜体</em>
-
-#### 示例
 
 ```html
 <em>斜体</em>
@@ -470,8 +456,6 @@ span是行内元素,div是块级元素
 ## 字符实体
 
 在HTML中,有时想要打出<>这两个字符,这时就可以使用字符实体(character entity)
-
-### 示例
 
 ```html
 <p> The &lt;html&gt; element rocks.</p>
@@ -602,7 +586,7 @@ p {
 
 ------
 
-### **HTML部分**
+### HTML部分
 
 #### `<!DOCTYPE html>`
 
@@ -664,8 +648,4 @@ CSS是用来控制网页样式的，这里通过`<style>`标签定义了页面�
 
 + **作用**：这是一个段落，显示文字"**This is a paragraph.**"，应用了前面定义的`p`样式规则（Verdana字体，20像素大小）。
 
-------
-
-### 总结
-
-这段代码会创建一个简单的网页，包含一个蓝色背景的页面，中间有一个白色居中的标题"**My First CSS Example**"，以及一个段落"**This is a paragraph.**"使用了Verdana字体和较大的文字大小。每一部分都由HTML结构定义内容，CSS负责装饰和布局。
+上面这段代码会创建一个简单的网页，包含一个蓝色背景的页面，中间有一个白色居中的标题"**My First CSS Example**"，以及一个段落"**This is a paragraph.**"使用了Verdana字体和较大的文字大小。每一部分都由HTML结构定义内容，CSS负责装饰和布局。

@@ -55,6 +55,18 @@ def write_frontmatter(file_path: Path, data: dict, body: str) -> None:
     file_path.write_text(f"---\n{fm_text}---\n{body}", encoding="utf-8")
 
 
+# 匹配 ``` 代码块（含 mermaid），避免把代码里的 #include 等误判为标题
+_CODE_FENCE_RE = re.compile(r"```.*?```", re.DOTALL)
+# 行首单个 #（后面不能再是 #），后跟非空白字符，即一级标题
+_H1_RE = re.compile(r"^#(?!#)\s*\S", re.MULTILINE)
+
+
+def has_h1(body: str) -> bool:
+    """判断正文是否已有一级标题（忽略代码块中的 # 行）"""
+    text = _CODE_FENCE_RE.sub("", body)
+    return bool(_H1_RE.search(text))
+
+
 def get_first_tag(data: dict) -> str | None:
     tags = data.get("tags")
     if not tags:

@@ -39,11 +39,22 @@ description: 将 0-摄取/ 目录中的原始素材（图片、链接、文档�
 
 | 类型 | 读取方式 |
 | :--- | :--- |
-| 图片 | Read 工具（多模态），理解图片内容 |
+| 图片 | 调用 `paddleocr_vl` 工具解析文本（OCR + 版面分析）；如需理解图表、截图布局等视觉信息，可再用 Read 工具（多模态）补充 |
 | 链接 | WebFetch 抓取网页内容 |
-| PDF | Read 工具（原生支持 PDF） |
+| PDF | 调用 `paddleocr_vl` 工具解析文本；Read 工具（原生支持 PDF）作为备用，超过 10 页的 PDF 用 Read 时必须指定页码范围 |
 | docx / pptx / xlsx | 调用对应内置 skill（pandoc-docx / pptx / xlsx）提取内容 |
 | txt / md | 直接 Read |
+
+#### paddleocr_vl 使用说明
+
+- 工具名：`paddleocr_vl`（PaddleOCR-VL MCP 服务器提供）
+- 输入：本地素材传**绝对路径**（相对路径会被拒绝），PDF 页数多时工具会自动分页处理
+- 输出模式：`simple` 返回纯文本，`detailed` 返回 JSON（含版面块坐标）；生成笔记一般用 `simple` 即可
+- 典型调用：
+  - 图片：`paddleocr_vl(input_data="C:\\...\\图片.png")`
+  - PDF：`paddleocr_vl(input_data="C:\\...\\文档.pdf", file_type="pdf")`
+- 适用场景：截图、拍照笔记、扫描件、含大量文字的图片等 Read 无法准确读出文字的情况
+- 若素材是纯视觉图（如界面设计图、流程图），OCR 价值不大，直接用 Read 理解即可
 
 ### 3. 生成 YAML frontmatter
 

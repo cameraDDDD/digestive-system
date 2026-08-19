@@ -1,22 +1,10 @@
-import re
 import sys
 
-from utils import ROOT_DIR, find_md_files, _FRONTMATTER_RE
+from utils import ROOT_DIR, find_md_files, _FRONTMATTER_RE, has_h1
 
 # Windows 终端默认可能使用 GBK，强制 UTF-8 输出
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
-
-# 匹配 ``` 代码块（含 mermaid），避免把代码里的 #include 等误判为标题
-_CODE_FENCE_RE = re.compile(r"```.*?```", re.DOTALL)
-# 行首单个 #（后面不能再是 #），后跟非空白字符，即一级标题
-_H1_RE = re.compile(r"^#(?!#)\s*\S", re.MULTILINE)
-
-
-def has_h1(body: str) -> bool:
-    """判断正文是否已有一级标题（忽略代码块中的 # 行）"""
-    text = _CODE_FENCE_RE.sub("", body)
-    return bool(_H1_RE.search(text))
 
 
 def main():
