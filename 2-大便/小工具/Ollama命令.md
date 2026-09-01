@@ -2,10 +2,10 @@
 tags: [小工具]
 date: 2026-08-13
 source: ["claude"]
-status: 消化
+status: 大便
 ---
 
-# Ollama 命令详解
+# Ollama 命令
 
 Ollama 是一个本地运行和管理大语言模型的工具，用法类似 Docker。下面介绍常用命令及具体示例。
 

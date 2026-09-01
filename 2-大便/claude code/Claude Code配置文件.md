@@ -2,7 +2,7 @@
 tags: [claude code]
 date: 2026-08-03
 source: ["https://platform.kimi.com/docs/guide/claude-code-kimi"]
-status: 消化
+status: 大便
 ---
 
 # Claude Code 配置文件

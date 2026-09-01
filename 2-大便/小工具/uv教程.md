@@ -2,7 +2,7 @@
 tags: [小工具,python]
 date: 2026-08-18
 source: ["https://uv.oaix.tech/guides/projects/"]
-status: 消化
+status: 大便
 ---
 
 # uv 项目管理指南
