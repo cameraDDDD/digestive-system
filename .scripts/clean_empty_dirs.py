@@ -2,7 +2,7 @@ import os
 import sys
 from pathlib import Path
 
-from utils import ROOT_DIR, LAYERS
+from utils import ROOT_DIR, NOTES_DIR, LAYERS
 
 # Windows 终端默认可能使用 GBK，强制 UTF-8 输出
 if hasattr(sys.stdout, "reconfigure"):
@@ -31,7 +31,7 @@ def main():
 
     removed = []
     for layer_dir in LAYERS.values():
-        path = ROOT_DIR / layer_dir
+        path = NOTES_DIR / layer_dir
         if not path.exists():
             continue
         removed.extend(clean_layer(path))

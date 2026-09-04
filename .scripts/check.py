@@ -2,7 +2,7 @@ import sys
 from pathlib import Path
 
 from utils import (
-    ROOT_DIR, LAYERS, VALID_STATUSES,
+    ROOT_DIR, NOTES_DIR, LAYERS, VALID_STATUSES,
     load_tags, find_md_files, parse_frontmatter, has_h1,
 )
 
@@ -22,7 +22,7 @@ FIX_SCRIPTS = {
 def get_layers_dir(dir_path: Path) -> str | None:
     """判断一个路径属于哪个层级，返回层级目录名"""
     for layer_dir in LAYERS.values():
-        layer_path = ROOT_DIR / layer_dir
+        layer_path = NOTES_DIR / layer_dir
         try:
             dir_path.relative_to(layer_path)
             return layer_dir
@@ -35,7 +35,7 @@ def find_empty_dirs() -> list[Path]:
     """找出各层级下不含任何文件的子目录（含嵌套空目录，及只包含空目录的目录）"""
     empty = []
     for layer_dir in LAYERS.values():
-        layer_path = ROOT_DIR / layer_dir
+        layer_path = NOTES_DIR / layer_dir
         if not layer_path.exists():
             continue
         for sub in layer_path.rglob("*"):

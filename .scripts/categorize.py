@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 
 from utils import (
-    ROOT_DIR, LAYERS, VALID_STATUSES,
+    ROOT_DIR, NOTES_DIR, LAYERS, VALID_STATUSES,
     load_tags, find_md_files, parse_frontmatter, get_first_tag,
 )
 
@@ -16,7 +16,7 @@ def resolve_target_path(file_path: Path, status: str, first_tag: str | None) -> 
     if status not in VALID_STATUSES:
         return None
 
-    base_dir = ROOT_DIR / LAYERS[status]
+    base_dir = NOTES_DIR / LAYERS[status]
     if status == "摄取" or status == "呕吐":
         return base_dir / file_path.name
 

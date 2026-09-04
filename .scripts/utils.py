@@ -5,6 +5,7 @@ from pathlib import Path
 import yaml
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
+NOTES_DIR = ROOT_DIR / "笔记"
 TAGS_FILE = ROOT_DIR / ".resources" / "标签.json"
 LAYERS = {
     "摄取": "0-摄取",
@@ -23,7 +24,7 @@ def load_tags() -> set[str]:
 def find_md_files():
     seen = set()
     for layer_dir in LAYERS.values():
-        path = ROOT_DIR / layer_dir
+        path = NOTES_DIR / layer_dir
         if not path.exists():
             continue
         for file_path in sorted(path.rglob("*.md")):

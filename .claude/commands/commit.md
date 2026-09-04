@@ -1,6 +1,6 @@
 ---
-description: 检查笔记标签和状态合规性，然后创建 git 提交
-allowed-tools: Bash(git add:*), Bash(git status:*), Bash(git commit:*), Bash(git diff:*), Bash(git log:*), Bash(python .scripts/check.py:*), AskUserQuestion
+description: 检查笔记标签和状态合规性，然后创建 git 提交并推送
+allowed-tools: Bash(git add:*), Bash(git status:*), Bash(git commit:*), Bash(git diff:*), Bash(git log:*), Bash(python .scripts/check.py:*), Bash(git -c http.proxy=http://127.0.0.1:7897 push:*), AskUserQuestion
 ---
 
 ## 提交流程
@@ -39,3 +39,14 @@ python .scripts/check.py
 
 - 使用确认后的提交信息创建 git 提交
 - 运行 `git status` 确认提交成功
+
+### 5. 推送远程
+
+提交成功后自动推送（本机直连 GitHub 会被重置，必须走本地代理 `127.0.0.1:7897`）：
+
+```
+git -c http.proxy=http://127.0.0.1:7897 push
+```
+
+- 使用一次性代理参数，不要把代理写入 git 配置
+- 如果推送失败，先确认代理端口是否在监听（如 `netstat -ano | grep 7897`），重试一次后仍失败则停止并报告错误

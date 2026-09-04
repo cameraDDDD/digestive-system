@@ -46,9 +46,9 @@ python .scripts/check.py
 
 ## 归类规则（categorize.py）
 
-- `status: 摄取` -> `0-摄取/`（扁平）
-- `status: 呕吐` -> `3-呕吐物/`（扁平）
-- `status: 消化` -> `1-消化/<tags[0]>/`
-- `status: 大便` -> `2-大便/<tags[0]>/`
+- `status: 摄取` -> `笔记/0-摄取/`（扁平）
+- `status: 呕吐` -> `笔记/3-呕吐物/`（扁平）
+- `status: 消化` -> `笔记/1-消化/<tags[0]>/`
+- `status: 大便` -> `笔记/2-大便/<tags[0]>/`
 
 多标签文件只使用 `tags` 数组的第一个标签。
