@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: organize
 description: 整理知识系统中的笔记文件。先运行合规检查，再按检查结果用对应脚本修复问题，最后复检验证。当用户想要整理、归位、清理笔记文件结构时使用此 skill。
 ---

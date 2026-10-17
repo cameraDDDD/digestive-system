@@ -1,9 +1,10 @@
 ---
-description: 检查笔记标签和状态合规性，然后创建 git 提交并推送
-allowed-tools: Bash(git add:*), Bash(git status:*), Bash(git commit:*), Bash(git diff:*), Bash(git log:*), Bash(python .scripts/check.py:*), Bash(git -c http.proxy=http://127.0.0.1:7897 push:*), AskUserQuestion
+disable-model-invocation: true
+name: commit
+description: 检查笔记标签和状态合规性，然后创建 git 提交并推送。当用户想要提交、commit、推送笔记变更时使用此 skill。
 ---
 
-## 提交流程
+# 提交并推送
 
 按以下顺序执行，任何一步失败则停止并报告错误：
 
@@ -24,14 +25,10 @@ python .scripts/check.py
 
 ### 3. 确认提交信息
 
-根据变更内容撰写简洁的中文提交信息，使用 AskUserQuestion 工具向用户展示拟定的提交信息，并询问是否需要修改：
+根据变更内容撰写简洁的中文提交信息，向用户展示拟定的提交信息，并询问是否需要修改：
 
-- 问题：展示拟定的 commit message，询问用户是否需要修改
-- 选项示例：
-  - "直接提交该信息"（推荐）
-  - "我需要修改"
-
-如果用户选择需要修改，请用户给出修改意见后重新拟定提交信息，并再次使用 AskUserQuestion 工具确认，直到用户确认无需修改为止。
+- 展示拟定的 commit message，询问用户是否直接提交
+- 如果用户需要修改，根据用户意见重新拟定后再次确认，直到用户确认为止
 
 ### 4. 创建提交
 

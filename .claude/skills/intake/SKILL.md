@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: intake
 description: 将 笔记/0-摄取/ 目录中的原始素材（图片、链接、文档）初始化为带 YAML frontmatter 的笔记，或为已有 md 笔记补全 YAML 头，或直接根据知识点 AI 生成笔记。根据用户提示词读取材料，生成标题、YAML 头（tags 从白名单推断、status 固定为摄取、source 用数组格式）和内容。当用户想要把摄取层的原始材料图片/链接/文档初始化为笔记、给已有 md 笔记加 YAML 头、或直接生成某个知识点的笔记时使用此 skill。
 ---

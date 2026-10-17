@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: critique
 description: 随机挑选一篇笔记进行批判性审阅。从内容正确性、逻辑结构、YAML 合规性、格式可读性等维度挑出问题并给出可操作的改进建议，最后询问用户是否修复。当用户想要随机批判、审阅、挑刺、review 一篇笔记时使用此 skill。
 ---
