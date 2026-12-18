@@ -33,6 +33,13 @@ response = agent.invoke({
 })
 ```
 
+在上面的例子中，字符串参数作为Message类的content字段被初始化，可以把这段messages传给模型，模型会返回一个新的AIMessage，然后可以把这个新message加入message列表
+
+```python
+messages.append(model.invoke(messages))
+print(messages[-1].content) #打印模型回复
+```
+
 ## 多模态消息
 
 多模态消息可以在BaseMessage中填入消息块列表

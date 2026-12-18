@@ -7,11 +7,13 @@ status: 消化
 
 # LangChain智能体
 
-## 初始化智能体
+langchain使用**create_agent**函数创建智能体
 
-使用create_agent函数快速创建智能体，有两种方式
+## 传入模型
 
-+ 使用初始化好的模型对象
+必须要有一个llm模型才能工作，有两种方法传入model
+
++ 使用初始化好的Model对象
 
   ```python
   agent = create_agent(model=model)
@@ -53,6 +55,17 @@ for token, metadata in messages:
 其中` stream_mode="messages"`表示每次循环拿到一个token的消息片段
 
 如果改成`stream_mode="values"`，就变成每次打印累计的完整回复
+
+## 工具集
+
+可以通过传入tools列表把一些工具传入给agent，使agent可以与外界交互
+
+```python
+agent = create_agent(
+    model=llm,
+	tools=[fetch, web_search]
+)
+```
 
 ## 系统提示词
 
@@ -160,6 +173,8 @@ response = agent.invoke(
 )
 ```
 
+这里直接传了 Pydantic 模型类，LangChain 会自动挑选一种策略把它变成结构化输出。也可以不像这样交给它自动选择，而是显式指定策略，见下文[两种策略](#两种策略providerstrategy-与-toolstrategy)。
+
 但如果字段语义不明显，应该用 Pydantic 的 `Field` 显式写描述
 
 ```python
@@ -202,6 +217,34 @@ city = response['structured_response']
 print(f"{city.name}位于{city.location}，是一座{city.vibe}的城市，其主要产业包括{city.economy}。")
 ```
 
+#### 两种策略：ProviderStrategy 与 ToolStrategy
 
+`response_format` 底层有两种实现方式，决定了 schema 究竟是怎么“教”给模型的：
 
- 
+| 对比项 | `ProviderStrategy` | `ToolStrategy` |
+| --- | --- | --- |
+| 原理 | 使用模型厂商**原生结构化输出**，把 JSON Schema 通过 `response_format` / `json_schema` 传给 API，由服务端保证输出符合 schema | 把 schema 包装成一个**伪工具**，让模型通过工具调用参数来输出结构化数据 |
+| 支持范围 | 仅限明确支持原生结构化输出的模型（如 GPT-4o / GPT-4.1 / GPT-5 系列、Claude、Grok），国内模型普遍不支持 | 任何支持工具调用（function calling）的模型 |
+| 前提条件 | 模型/厂商不支持时无法使用 | 模型必须支持工具调用 |
+| 输出形态 | 模型的普通回复内容就是结构化数据 | 最后一条 AI 消息是一个 `tool_call` |
+
+显式指定策略：
+
+```python
+from langchain.agents.structured_output import ProviderStrategy, ToolStrategy
+
+# 指定使用ToolStrategy策略
+agent = create_agent(
+    model="deepseek-chat",
+    response_format=ToolStrategy(schema=CapitalInfo),
+)
+
+# 指定使用厂商原生结构化输出（模型不支持时会报错）
+agent = create_agent(
+    model="gpt-4.1",
+    response_format=ProviderStrategy(schema=CapitalInfo),
+)
+```
+
+`ToolStrategy` 本质上是一次普通的结构化工具调用，工具名默认就是 schema 的类名（如 `CapitalInfo`），参数就是 schema 的字段
+

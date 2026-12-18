@@ -50,9 +50,9 @@ uv add langchain-community
 安装好包后，可以引入对应的类，将它构造为对象，这一步将自动读取环境变量
 
 ```python
-from langchain_community.chat_models.tongyi import ChatTongyi
+from langchain_community.llms.tongyi import Tongyi
 
-model = ChatTongyi(
+model = Tongyi(
     model="qwen3.8-max"
 )
 ```

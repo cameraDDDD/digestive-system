@@ -50,15 +50,11 @@ graph LR
    git log --oneline --decorate -6
    ```
    
-   
-
 2. 将指针头切换到**C**
 
    ```bash
    git checkout HEAD~4
    ```
-
-   
 
 3. 执行拣选操作将**E**提交在当前**HEAD**上重放
 
@@ -85,7 +81,50 @@ graph LR
 
    其中，HEAD@{1}使用了`reflog`的语法，表示HEAD的上一个指向的**提交对象**。可以通过`git reflog`查看HEAD的**日志**。
 
-7. *最后，可以用`qgit --all`看看提交历史*
+7. *最后，可以用`git --all`看看提交历史*
 
-### 
 
+
+### 3.临时保存修改
+
+假如我们正在**feature**分支上开发一个功能，突然要切换到**bugfix**分支上修复一个Bug，但是功能才写了一半，还不想提交。
+
+1. 先将当前的修改临时保存起来
+
+   ```bash
+   git stash -u
+   ```
+
+   `-u`参数表示同时保存未跟踪的文件，ignore的文件除外
+
+2. 切换到**bugfix**分支上修复Bug
+
+   ```bash
+   git checkout bugfix
+   ```
+
+3. 修复并提交后，切回**feature**分支
+
+   ```bash
+   git checkout feature
+   ```
+
+4. *看看刚才保存的记录*
+
+   ```bash
+   git stash list
+   ```
+
+   其中，`stash@{0}`表示最近一次保存的记录。
+
+5. 恢复最近一次保存的修改，接着开发
+
+   ```bash
+   git stash pop --index
+   ```
+
+   其中，如果不使用`--index`参数，则git只会恢复工作区的状态，所有的改动都会变成未暂存状态
+
+   加上`--index`，Git会将原来的暂存状态也一起恢复，更接近`stash`时的状态
+   
+   `pop`恢复成功后会删掉这条记录，发生冲突时会保留记录，需要手动解决冲突，之后再用`git stash drop`删除记录，假如想在恢复成功后也保留记录，可以用`git stash apply --index`
